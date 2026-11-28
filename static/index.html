@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartHire | Resume Screening</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">✦</div><div><b>SmartHire</b><small>AI Resume Screening<br>& Skill Matching</small></div></div>
+    <nav>
+      <button class="nav-link active" data-page="home"><span>⌂</span> Home</button>
+      <button class="nav-link" data-page="job"><span>▣</span> Job Requirements</button>
+      <button class="nav-link" data-page="profile"><span>♙</span> Candidate Profile</button>
+      <button class="nav-link" data-page="results"><span>▥</span> Results</button>
+      <button class="nav-link" data-page="recommendations"><span>✧</span> Recommendations</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="spark">✦</div><b>Smarter hiring.<br>Brighter future.</b></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand">✦ SmartHire</div>
+      <div class="top-right"><span class="status-dot"></span> Local demo workspace <span class="avatar">AK</span></div>
+    </header>
+
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div><span class="eyebrow">SMART RESUME ANALYSIS</span><h1>AI Resume Screening<br>and Skill Matching</h1><p>Upload your resume to discover how well your skills match your dream role.</p></div>
+        <div class="hero-art"><div class="doc-art">▤</div><div class="search-art">⌕</div><div class="check-art">✓</div></div>
+      </div>
+      <div class="section-heading"><div><h2>Upload your resume</h2><p>Start by selecting your latest resume document.</p></div><span class="step">STEP 01 / 02</span></div>
+      <div class="upload-card">
+        <div class="cloud">☁</div><h3>Choose a file or drag and drop</h3><p>Supported formats: PDF, DOCX · Maximum size: 5 MB</p>
+        <label class="file-button" for="resume">Choose Resume</label>
+        <input id="resume" type="file" accept=".pdf,.docx">
+        <div id="file-name" class="file-name">No file selected</div>
+      </div>
+      <div id="home-error" class="alert error hidden"></div>
+      <div class="tip"><span>ⓘ</span><div><b>Quick tip</b><p>Use a text-based PDF or DOCX resume for better extraction results. Scanned PDFs need OCR, which is not included in this version.</p></div></div>
+      <div class="bottom-actions"><span class="muted">Your resume is processed locally by this application.</span><button class="primary" id="go-job">Continue to job role <span>→</span></button></div>
+    </section>
+
+    <section id="page-job" class="page">
+      <div class="page-banner blue"><div><span class="eyebrow">MATCH YOUR PROFILE</span><h1>Job Requirements</h1><p>Select a job role or enter custom requirements.</p></div><div class="banner-symbol">▣</div></div>
+      <div class="two-col">
+        <div class="panel">
+          <h2>◎ Select Job Role</h2>
+          <select id="job-role"></select>
+          <div class="field-label">Required Skills</div>
+          <div id="required-chips" class="chips"></div>
+          <div class="field-label">Additional Requirements (Optional)</div>
+          <textarea id="custom-skills" placeholder="For custom role, enter comma-separated skills..."></textarea>
+          <p class="helper">Choose “Custom Requirements” to use the skills you enter above.</p>
+          <button id="analyse-btn" class="primary full">⌕ &nbsp; Analyse Resume</button>
+          <div id="job-error" class="alert error hidden"></div>
+        </div>
+        <div class="illustration-panel"><div class="clipboard">✓<br>✓<br>✓</div><div class="person">♙</div><h3>Find your best fit</h3><p>Compare your current skills with role requirements and discover opportunities to grow.</p></div>
+      </div>
+    </section>
+
+    <section id="page-profile" class="page">
+      <div class="page-banner purple"><div><span class="eyebrow">EXTRACTED RESUME DETAILS</span><h1>Candidate Profile</h1><p>Review the information identified from your uploaded resume.</p></div><div class="banner-symbol">♙</div></div>
+      <div class="profile-grid">
+        <div class="panel identity"><div class="profile-avatar">AK</div><h2 id="candidate-file">Candidate</h2><p class="muted">Resume profile</p><div class="tag">Extracted from resume</div><div class="small-note">Review the extracted information before relying on it.</div></div>
+        <div class="panel"><h3>🎓 Education</h3><ul id="education-list" class="detail-list"></ul></div>
+        <div class="panel"><h3>⚙ Technical Skills</h3><div id="profile-skills" class="chips"></div></div>
+        <div class="panel"><h3>▣ Work Experience</h3><ul id="experience-list" class="detail-list"></ul></div>
+        <div class="panel"><h3>⌘ Projects</h3><ul id="projects-list" class="detail-list"></ul></div>
+        <div class="panel"><h3>♧ Certifications</h3><ul id="certifications-list" class="detail-list"></ul></div>
+      </div>
+      <div class="bottom-actions"><span class="muted">Section extraction is heuristic; verify details against the original resume.</span><button class="primary" data-goto="results">View matching results →</button></div>
+    </section>
+
+    <section id="page-results" class="page">
+      <div class="page-banner green"><div><span class="eyebrow">COMPARISON COMPLETED</span><h1>Skill Matching Results</h1><p>Comparison between candidate skills and job requirements.</p></div><div class="banner-symbol">◎</div></div>
+      <div class="results-grid">
+        <div class="panel score-panel"><div class="score-ring" id="score-ring"><div><strong id="score">0%</strong><small>Match Score</small></div></div><div id="score-label" class="score-label">Awaiting analysis</div><p class="muted" id="score-caption">Select a job role to begin.</p></div>
+        <div class="panel"><h3>♙ Candidate Skills</h3><div id="candidate-match-list" class="skill-list"></div></div>
+        <div class="panel"><h3>▣ Job Required Skills</h3><div id="required-match-list" class="skill-list"></div></div>
+      </div>
+      <div class="panel summary-panel"><div class="summary-title"><h3>▥ Matching Summary</h3><span id="matched-count">0 skills matched</span></div><div class="progress"><div id="progress-fill"></div></div><div class="summary-foot"><span id="summary-matching">0 matching</span><span id="summary-missing">0 not detected</span></div></div>
+      <div class="notice">ⓘ <span id="notice-text">The match score represents detected skill overlap only, not a hiring probability or a complete measure of suitability.</span></div>
+      <div class="bottom-actions"><span class="muted">Want to improve your match?</span><button class="primary" data-goto="recommendations">View recommendations →</button></div>
+    </section>
+
+    <section id="page-recommendations" class="page">
+      <div class="page-banner orange"><div><span class="eyebrow">YOUR NEXT LEARNING STEPS</span><h1>Skill Gap & Recommendations</h1><p>Explore skills not detected in your resume and ways to develop them.</p></div><div class="banner-symbol">✧</div></div>
+      <div class="recommend-layout"><div class="panel"><h2>⚑ Skills not detected</h2><div id="missing-list" class="missing-list"></div></div><div class="panel"><h2>✦ Recommendations</h2><div id="recommendation-list" class="recommendation-list"></div></div></div>
+      <div class="notice">ⓘ These are resume-analysis observations. A skill not detected in the document may still be a skill you possess.</div>
+      <div class="bottom-actions"><button class="secondary" data-goto="home">Analyse another resume</button><span class="muted">SmartHire · Resume screening prototype</span></div>
+    </section>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
